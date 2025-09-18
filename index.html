@@ -1,0 +1,25 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PWA 11 SEP 2025</title>
+  </head>
+  <body>
+    <script>
+      // Verifica si el navegador soporta Service Workers
+      if ('serviceWorker' in navigator) {
+        
+        // Intenta registrar el Service Worker desde el archivo 'sw.js'
+        navigator.serviceWorker.register('sw.js')
+          .then(function(registration) {
+            // Si el registro es exitoso, muestra el ámbito del SW en consola
+            console.log('Registro del SW satisfactorio con ámbito: ', registration.scope);
+          })
+          .catch(function(err) {
+            // Si hay un error, muestra el mensaje en consola
+            console.log('El registro del SW falló: ', err);
+          });
+      }
+    </script>
+  </body>
+</html>
